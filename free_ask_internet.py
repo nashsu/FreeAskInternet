@@ -28,6 +28,12 @@ def extract_url_content(url):
  
 
 def search_web_ref(query:str, debug=False):
+    provider = os.environ.get("FREEASK_SEARCH_PROVIDER", "searxng")
+    if provider == "parallel":
+        from parallel_search import search_web_ref as parallel_search_web_ref
+        return parallel_search_web_ref(query)
+    if provider != "searxng":
+        raise ValueError("FREEASK_SEARCH_PROVIDER must be searxng or parallel")
  
     content_list = []
 

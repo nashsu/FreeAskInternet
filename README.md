@@ -58,6 +58,31 @@ docker-compose up -d
 
 🎉 You should now be able to open the web interface on http://localhost:3000. Nothing else is exposed by default.( For old web interface, accessing  http://localhost:3030)
 
+## Optional Parallel search backend
+
+SearXNG remains the default. To use hosted search without an account or API key,
+enable [Parallel Search MCP](https://docs.parallel.ai/integrations/mcp/search-mcp):
+
+```bash
+docker compose -f docker-compose.yaml -f docker-compose.parallel.yaml up -d --build
+```
+
+This builds the backend from this checkout and sets `FREEASK_SEARCH_PROVIDER=parallel`.
+For a local Python installation, set the same environment variable before starting
+`server.py`. Search uses Fast mode and passes relevant excerpts to the existing
+answer prompt and reference list, without crawling each result page. LLM settings
+are unchanged. LLM-only requests still skip search.
+
+Parallel receives your search question over HTTPS, so this option uses a remote
+service rather than local SearXNG. Anonymous usage limits apply. Service errors
+are returned without switching providers or retrying automatically. Each standalone
+search request starts a new research run; the current API does not pass conversation
+history to search.
+
+To return to SearXNG, recreate the backend with the original Compose file, or set
+`FREEASK_SEARCH_PROVIDER=searxng` in a local Python installation. Other values are
+rejected to catch configuration mistakes.
+
 ## How to get and set Kimi / Qwen / ZhipuAI Token?
 
 How to get Token?
