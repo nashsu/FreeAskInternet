@@ -1,0 +1,6 @@
+services:
+  backend:
+    build: .
+    image: freeaskinternet-parallel:local
+    environment:
+      FREEASK_SEARCH_PROVIDER: parallel
